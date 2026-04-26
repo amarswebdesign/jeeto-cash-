@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeeto Cash</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#0a0f1c;
+--glass:rgba(255,255,255,0.06);
+--border:rgba(255,255,255,0.12);
+--accent:#5b6cff;
+--text:#ffffff;
+--muted:#cbd5e1;
+--success:#22c55e;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+
+body{
+background:linear-gradient(135deg,#0a0f1c,#0f172a);
+color:var(--text);
+}
+
+/* INTRO */
+.intro{
+position:fixed;
+width:100%;height:100%;
+background:#0a0f1c;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+z-index:999;
+animation:fadeOut 1s ease 2.5s forwards;
+}
+
+.intro h1{
+font-size:28px;
+font-weight:700;
+animation:pop 0.7s ease;
+}
+
+.intro p{color:var(--muted);margin-top:6px;}
+
+@keyframes pop{
+0%{transform:scale(0.7);opacity:0;}
+100%{transform:scale(1);opacity:1;}
+}
+
+@keyframes fadeOut{
+to{opacity:0;visibility:hidden;}
+}
+
+/* HEADER */
+.header{
+background:linear-gradient(135deg,#5b6cff,#7c3aed);
+padding:34px 20px 90px;
+text-align:center;
+border-bottom-left-radius:30px;
+border-bottom-right-radius:30px;
+}
+
+/* GLASS CARD */
+.card{
+background:var(--glass);
+backdrop-filter:blur(18px);
+margin:-60px 16px 16px;
+padding:22px;
+border-radius:22px;
+border:1px solid var(--border);
+box-shadow:0 8px 32px rgba(0,0,0,0.35);
+animation:fade 0.4s ease;
+}
+
+/* TOGGLE */
+.toggle{
+display:flex;
+background:rgba(255,255,255,0.05);
+border-radius:30px;
+padding:4px;
+margin-bottom:18px;
+position:relative;
+}
+
+.toggle div{
+flex:1;
+text-align:center;
+padding:10px;
+color:var(--muted);
+cursor:pointer;
+z-index:2;
+}
+
+.active{color:#fff;font-weight:600;}
+
+.slider{
+position:absolute;
+top:4px;
+left:4px;
+width:50%;
+height:calc(100% - 8px);
+background:linear-gradient(135deg,#5b6cff,#7c3aed);
+border-radius:25px;
+transition:0.3s;
+}
+
+/* INPUT */
+.input{
+background:rgba(255,255,255,0.05);
+border-radius:12px;
+padding:13px;
+margin:10px 0;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.input input{
+background:none;border:none;color:#fff;width:100%;outline:none;
+}
+
+/* BUTTON */
+.btn{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+background:linear-gradient(135deg,#5b6cff,#7c3aed);
+color:#fff;
+font-weight:600;
+margin-top:12px;
+box-shadow:0 6px 20px rgba(91,108,255,0.4);
+}
+
+.btn:active{transform:scale(0.96);}
+
+/* NOTICE */
+.notice{
+background:rgba(255,255,255,0.05);
+padding:20px;
+border-radius:16px;
+text-align:center;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.amount{
+font-size:32px;
+font-weight:700;
+color:#a5b4fc;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:16px;
+}
+
+/* TASK */
+.task{
+background:rgba(255,255,255,0.04);
+padding:16px;
+border-radius:14px;
+text-align:center;
+border:1px solid rgba(255,255,255,0.06);
+transition:0.25s;
+}
+
+.task.done{
+background:rgba(34,197,94,0.1);
+border:1px solid var(--success);
+transform:scale(1.04);
+}
+
+.tick{display:none;color:var(--success);}
+.task.done .tick{display:block;}
+
+.disabled{
+background:#2a3348 !important;
+color:#7c8595;
+}
+
+/* PROCESS */
+.loader{text-align:center;}
+
+.spin{
+width:42px;height:42px;
+border:3px solid rgba(255,255,255,0.2);
+border-top:3px solid var(--accent);
+border-radius:50%;
+margin:auto;
+animation:spin 1s linear infinite;
+}
+
+/* SUCCESS */
+.success-svg{
+width:90px;
+margin:20px auto;
+display:block;
+}
+
+.circle{
+stroke:var(--success);
+stroke-width:4;
+fill:none;
+stroke-dasharray:157;
+stroke-dashoffset:157;
+animation:drawCircle 0.6s forwards;
+}
+
+.tick-path{
+stroke:var(--success);
+stroke-width:4;
+fill:none;
+stroke-dasharray:48;
+stroke-dashoffset:48;
+animation:drawTick 0.4s 0.6s forwards;
+}
+
+@keyframes spin{100%{transform:rotate(360deg);}}
+@keyframes drawCircle{to{stroke-dashoffset:0;}}
+@keyframes drawTick{to{stroke-dashoffset:0;}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+.hidden{display:none;}
+</style>
+</head>
+
+<body>
+
+<div class="intro">
+<h1>Welcome to Jeeto Cash</h1>
+<p>Fast • Secure • Rewards</p>
+</div>
+
+<div class="header">
+<h1>Jeeto Cash</h1>
+<p>Secure Reward Platform</p>
+</div>
+
+<!-- AUTH -->
+<div class="card" id="auth">
+<div class="toggle">
+<div class="slider" id="slider"></div>
+<div onclick="showLogin()">Login</div>
+<div onclick="showRegister()">Register</div>
+</div>
+
+<div id="loginForm">
+<div class="input"><input placeholder="Mobile Number"></div>
+<div class="input"><input placeholder="Password"></div>
+<button class="btn" onclick="goSuccess()">Login</button>
+</div>
+
+<div id="registerForm" class="hidden">
+<div class="input"><input placeholder="Mobile Number"></div>
+<div class="input"><input placeholder="Create Password"></div>
+<button class="btn" onclick="goSuccess()">Create Account</button>
+</div>
+</div>
+
+<!-- SUCCESS -->
+<div class="card hidden" id="success">
+<div class="notice">
+<p style="color:var(--muted)">Available Reward</p>
+<div class="amount">₹677</div>
+<button class="btn" onclick="goTasks()">Claim Reward</button>
+</div>
+</div>
+
+<!-- TASK -->
+<div class="card hidden" id="tasks">
+<h3>Join Channels</h3>
+<div class="grid" id="grid"></div>
+<button id="doneBtn" class="btn disabled" onclick="goWithdraw()">Continue</button>
+</div>
+
+<!-- WITHDRAW -->
+<div class="card hidden" id="withdraw">
+<h3>Withdraw</h3>
+<div class="input"><input placeholder="Enter UPI ID"></div>
+<button class="btn" onclick="startProcess()">Withdraw ₹677</button>
+</div>
+
+<!-- PROCESS -->
+<div class="card hidden" id="process">
+<div class="loader">
+<div class="spin"></div>
+<p id="processText" style="margin-top:10px;color:var(--muted)">Connecting...</p>
+</div>
+</div>
+
+<!-- FINAL -->
+<div class="card hidden" id="final">
+<div style="text-align:center">
+<svg class="success-svg" viewBox="0 0 52 52">
+<circle class="circle" cx="26" cy="26" r="25"/>
+<path class="tick-path" d="M14 27 L22 35 L38 18"/>
+</svg>
+<h3>Withdrawal Successful</h3>
+<p style="color:var(--muted)">₹677 credited successfully</p>
+</div>
+</div>
+
+<script>
+
+// toggle
+function showLogin(){
+loginForm.classList.remove("hidden");
+registerForm.classList.add("hidden");
+slider.style.left="4px";
+}
+
+function showRegister(){
+loginForm.classList.add("hidden");
+registerForm.classList.remove("hidden");
+slider.style.left="50%";
+}
+
+// UPDATED CHANNEL ORDER
+let links=[
+"https://t.me/+oU-QbbREjx81NzE1",
+"https://t.me/+PKqs7oM1XA05M2Vl",
+"https://t.me/+0kOI-4T16pRkNDM1",
+"https://t.me/+r72-luRvSXUyOTA9",
+"https://t.me/+IyBMvFx76CVlY2I1", // NEW 5th
+"https://t.me/addlist/arDUJy-LVjM5ZjJl" // old 5th now 6th
+];
+
+let doneArr=Array(6).fill(false);
+let grid=document.getElementById("grid");
+let doneBtn=document.getElementById("doneBtn");
+
+links.forEach((link,i)=>{
+let div=document.createElement("div");
+div.className="task";
+
+div.innerHTML=`
+<h4>Channel ${i+1}</h4>
+<div class="tick">✔ Joined</div>
+`;
+
+div.onclick=()=>{
+window.open(link,'_blank');
+
+setTimeout(()=>{
+doneArr[i]=true;
+div.classList.add("done");
+
+if(!doneArr.includes(false)){
+doneBtn.classList.remove("disabled");
+}
+},1200);
+};
+
+grid.appendChild(div);
+});
+
+// flow
+function goSuccess(){
+auth.classList.add("hidden");
+success.classList.remove("hidden");
+}
+
+function goTasks(){
+success.classList.add("hidden");
+tasks.classList.remove("hidden");
+}
+
+function goWithdraw(){
+if(doneArr.includes(false)) return alert("Join all channels");
+tasks.classList.add("hidden");
+withdraw.classList.remove("hidden");
+}
+
+function startProcess(){
+withdraw.classList.add("hidden");
+process.classList.remove("hidden");
+
+let steps=["Connecting...","Verifying...","Processing..."];
+let i=0;
+let text=document.getElementById("processText");
+
+let interval=setInterval(()=>{
+i++;
+if(i<steps.length){
+text.innerText=steps[i];
+}
+},1000);
+
+setTimeout(()=>{
+clearInterval(interval);
+process.classList.add("hidden");
+final.classList.remove("hidden");
+},3200);
+}
+</script>
+
+</body>
+</html>
